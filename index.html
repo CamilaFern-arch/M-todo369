@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>369 Manifestation Journal ✨</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold-primary: #d4af37;
+            --gold-light: #f3e5ab;
+            --gold-gradient: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            --bg-dark: #090a0f;
+            --card-bg: rgba(18, 20, 29, 0.75);
+            --text-light: #e0e0e0;
+            --text-muted: #a0a5b5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            padding-bottom: 60px;
+        }
+
+        /* FONDO CÓSMICO DE SPARKS DORADOS */
+        #universeCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* CABECERA */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            color: var(--gold-light);
+            font-style: italic;
+            letter-spacing: 0.5px;
+        }
+
+        /* CONTADOR Y RACHA DE 33 DÍAS */
+        .day-tracker {
+            background: var(--card-bg);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            margin-bottom: 30px;
+        }
+
+        .day-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--gold-primary);
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            margin: 15px 0 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 3%;
+            background: var(--gold-gradient);
+            transition: width 0.4s ease;
+        }
+
+        .day-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            font-size: 1rem;
+            color: var(--text-muted);
+        }
+
+        .btn-small {
+            background: transparent;
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-light);
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-small:hover {
+            background: var(--gold-primary);
+            color: var(--bg-dark);
+        }
+
+        /* TARJETAS DE CONSEJOS Y LEYES */
+        .manifest-rules {
+            background: rgba(212, 175, 55, 0.05);
+            border-left: 3px solid var(--gold-primary);
+            padding: 15px 20px;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+
+        .manifest-rules strong {
+            color: var(--gold-light);
+            font-weight: 600;
+        }
+
+        /* SECCIONES 3 - 6 - 9 */
+        .session-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            backdrop-filter: blur(10px);
+            transition: border 0.3s ease;
+        }
+
+        .session-card:focus-within {
+            border-color: var(--gold-primary);
+        }
+
+        .session-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .session-title {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--gold-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .badge {
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--gold-primary);
+            font-size: 0.9rem;
+            padding: 2px 10px;
+            border-radius: 20px;
+            border: 1px solid var(--gold-primary);
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 8px;
+            padding: 12px 15px;
+            color: #fff;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        input[type="text"]:focus, textarea:focus {
+            border-color: var(--gold-primary);
+            background: rgba(212, 175, 55, 0.05);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+        }
+
+        /* SECCIÓN DE ACCIÓN INSPIRADA */
+        .action-card {
+            background: rgba(20, 30, 20, 0.6);
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .action-card h3 {
+            color: #81c784;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        /* PIE Y BOTÓN COMPLETAR */
+        .complete-btn {
+            width: 100%;
+            background: var(--gold-gradient);
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            color: #000;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .complete-btn:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="universeCanvas"></canvas>
+
+    <div class="container">
+        <header>
+            <h1>MÉTODO 369</h1>
+            <p class="subtitle">El Secreto del Universo de Nikola Tesla</p>
+        </header>
+
+        <div class="day-tracker">
+            <div class="day-title" id="dayDisplay">Día 1 de 33</div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="day-actions">
+                <span>Ciclo de Manifestación Activo</span>
+                <button class="btn-small" onclick="resetJournal()">Reiniciar Ciclo</button>
+            </div>
+        </div>
+
+        <div class="manifest-rules">
+            <strong>✨ Claves de Certeza:</strong> Escribe en tiempo presente como si ya fuera una realidad. Siente la gratitud ahora y no permitas espacio para la duda.
+        </div>
+
+        <div class="session-card">
+            <div class="session-header">
+                <div class="session-title">☀️ Mañana <span class="badge">3 Veces</span></div>
+            </div>
+            <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 12px;">Escribe tu intención principal 3 veces al despertar:</p>
+            <div class="input-group" id="morningInputs">
+                <input type="text" placeholder="1. Agradezco y afirmo con certeza que..." oninput="syncInputs(this, 'm')">
+                <input type="text" placeholder="2. Agradezco y afirmo con certeza que...">
+                <input type="text" placeholder="3. Agradezco y afirmo con certeza que...">
+            </div>
+        </div>
+
+        <div class="session-card">
+            <div class="session-header">
+                <div class="session-title">🌤️ Tarde <span class="badge">6 Veces</span></div>
+            </div>
+            <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 12px;">Amplifica la energía repitiendo la intención 6 veces:</p>
+            <div class="input-group" id="afternoonInputs">
+                <input type="text" placeholder="1. Agradezco y afirmo con certeza que..." oninput="syncInputs(this, 'a')">
+                <input type="text" placeholder="2. ...">
+                <input type="text" placeholder="3. ...">
+                <input type="text" placeholder="4. ...">
+                <input type="text" placeholder="5. ...">
+                <input type="text" placeholder="6. ...">
+            </div>
+        </div>
+
+        <div class="session-card">
+            <div class="session-header">
+                <div class="session-title">🌙 Noche <span class="badge">9 Veces</span></div>
+            </div>
+            <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 12px;">Sella tu deseo en el subconsciente 9 veces antes de dormir:</p>
+            <div class="input-group" id="nightInputs">
+                <input type="text" placeholder="1. Agradezco y afirmo con certeza que..." oninput="syncInputs(this, 'n')">
+                <input type="text" placeholder="2. ...">
+                <input type="text" placeholder="3. ...">
+                <input type="text" placeholder="4. ...">
+                <input type="text" placeholder="5. ...">
+                <input type="text" placeholder="6. ...">
+                <input type="text" placeholder="7. ...">
+                <input type="text" placeholder="8. ...">
+                <input type="text" placeholder="9. ...">
+            </div>
+        </div>
+
+        <div class="action-card">
+            <h3>⚡ Acción Inspirada del Día</h3>
+            <p style="font-size: 1rem; color: var(--text-light); margin-bottom: 10px;">
+                La manifestación requiere movimiento físico. ¿Qué paso real diste hoy hacia tu meta?
+            </p>
+            <textarea id="actionInput" rows="3" placeholder="Hoy tomé la siguiente medida concreta..."></textarea>
+        </div>
+
+        <button class="complete-btn" onclick="nextDay()">Completar Día y Guardar ✨</button>
+    </div>
+
+    <script>
+        // --- LÓGICA DEL PROGRESO ---
+        let currentDay = parseInt(localStorage.getItem('369_currentDay')) || 1;
+
+        function updateUI() {
+            document.getElementById('dayDisplay').innerText = `Día ${currentDay} de 33`;
+            const percentage = (currentDay / 33) * 100;
+            document.getElementById('progressBar').style.width = `${percentage}%`;
+        }
+
+        function nextDay() {
+            if (currentDay < 33) {
+                currentDay++;
+                localStorage.setItem('369_currentDay', currentDay);
+                updateUI();
+                clearInputs();
+                alert('✨ ¡Día completado! La energía está en movimiento. Vuelve mañana.');
+            } else {
+                alert('🏆 ¡Felicidades! Has completado con éxito el ciclo de 33 días del Método 369.');
+            }
+        }
+
+        function resetJournal() {
+            if (confirm('¿Deseas reiniciar el ciclo al Día 1?')) {
+                currentDay = 1;
+                localStorage.setItem('369_currentDay', currentDay);
+                updateUI();
+                clearInputs();
+            }
+        }
+
+        function clearInputs() {
+            document.querySelectorAll('input[type="text"], textarea').forEach(input => input.value = '');
+        }
+
+        // Auto-duplicar suavemente en las casillas al escribir la primera
+        function syncInputs(firstInput, section) {
+            let containerId = section === 'm' ? 'morningInputs' : section === 'a' ? 'afternoonInputs' : 'nightInputs';
+            const inputs = document.querySelectorAll(`#${containerId} input`);
+            const val = firstInput.value;
+            inputs.forEach((input, index) => {
+                if (index !== 0 && input.value === '') {
+                    input.placeholder = val || `...`;
+                }
+            });
+        }
+
+        updateUI();
+
+        // --- ANIMACIÓN INTERACTIVA: UNIVERSO CÓSMICO DORADO ---
+        const canvas = document.getElementById('universeCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const particles = [];
+        const TOTAL_PARTICLES = 45;
+
+        class GoldParticle {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2.5 + 0.5;
+                this.speedY = -(Math.random() * 0.4 + 0.1);
+                this.speedX = (Math.random() - 0.5) * 0.2;
+                this.opacity = Math.random() * 0.7 + 0.2;
+                this.pulseSpeed = Math.random() * 0.02 + 0.005;
+            }
+
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                this.opacity += Math.sin(Date.now() * this.pulseSpeed) * 0.01;
+
+                if (this.y < -10 || this.x < -10 || this.x > canvas.width + 10) {
+                    this.reset();
+                    this.y = canvas.height + 10;
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, Math.min(1, this.opacity));
+                ctx.fillStyle = '#f3e5ab';
+                ctx.shadowBlur = 8;
+                ctx.shadowColor = '#d4af37';
+                
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        for (let i = 0; i < TOTAL_PARTICLES; i++) {
+            particles.push(new GoldParticle());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+</body>
+</html>
